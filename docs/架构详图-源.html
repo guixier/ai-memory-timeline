@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{width:1400px;background:#070c1c;font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#e8eefc;padding:0 0 40px;}
+  .wrap{width:1400px;}
+
+  /* ── 头部 ── */
+  header{position:relative;height:210px;background:radial-gradient(circle at 22% 40%,#1b2f5e 0%,#0b1430 55%,#070c1c 100%);border-bottom:1px solid rgba(232,193,90,.22);padding:38px 56px;}
+  h1{font-size:34px;letter-spacing:4px;font-weight:700;}
+  .sub{margin-top:10px;font-size:14.5px;color:#93aad2;letter-spacing:1px;}
+  .anchor{margin-top:16px;font-family:Consolas,monospace;font-size:12px;color:#7f97c2;line-height:1.9;}
+  .anchor b{color:#e8c15a;font-weight:600;}
+  .stamp{position:absolute;right:56px;top:44px;text-align:right;font-size:13px;color:#6b83ad;line-height:2;}
+  .stamp .big{font-size:26px;color:#e8c15a;font-weight:700;letter-spacing:2px;display:block;margin-bottom:4px;}
+
+  /* ── 层带 ── */
+  .band{display:grid;grid-template-columns:150px 1fr 330px;gap:0;margin:18px 40px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(122,160,220,.20);background:rgba(16,28,56,.66);}
+  .band .no{background:rgba(232,193,90,.10);border-right:1px solid rgba(232,193,90,.18);padding:20px 14px;text-align:center;}
+  .band .no .idx{font-size:30px;color:#e8c15a;font-weight:700;line-height:1;}
+  .band .no .nm{font-size:13.5px;color:#cfdaf0;margin-top:8px;letter-spacing:1px;}
+  .band .no .en{font-size:10px;color:#6b83ad;margin-top:4px;font-family:Consolas,monospace;}
+  .band .mid{padding:18px 22px;}
+  .band .mid h3{font-size:16px;color:#fff;letter-spacing:1px;margin-bottom:4px;}
+  .band .mid .one{font-size:12.5px;color:#8fa6cf;margin-bottom:12px;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{font-size:11.5px;padding:4px 9px;border-radius:7px;background:rgba(122,160,220,.13);border:1px solid rgba(122,160,220,.22);color:#c3d2ea;}
+  .chip.g{background:rgba(232,193,90,.13);border-color:rgba(232,193,90,.35);color:#f0d491;}
+  .band .right{border-left:1px dashed rgba(122,160,220,.18);padding:18px 18px;background:rgba(10,18,38,.4);}
+  .right .k{font-size:10.5px;color:#5f7aa8;letter-spacing:1px;margin-bottom:3px;}
+  .right .v{font-size:12.5px;color:#dfe8f8;line-height:1.6;margin-bottom:10px;font-weight:600;}
+  .right .bad{font-size:11.5px;color:#e39a8c;line-height:1.55;}
+
+  /* ── 时序条 ── */
+  .flow{margin:20px 40px 0;border-radius:14px;border:1px solid rgba(122,160,220,.20);background:rgba(16,28,56,.66);padding:18px 22px;}
+  .flow h3{font-size:15px;color:#e8c15a;margin-bottom:12px;letter-spacing:1px;}
+  .steps{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;}
+  .step{flex:1;text-align:center;font-size:11.5px;color:#cfdaf0;padding:9px 4px;border-radius:9px;background:rgba(122,160,220,.12);border:1px solid rgba(122,160,220,.22);line-height:1.4;}
+  .step b{display:block;color:#fff;font-size:12px;margin-bottom:2px;}
+  .arw{color:#6b83ad;font-size:15px;}
+
+  /* ── 底部 ── */
+  .base{margin:20px 40px 0;display:grid;grid-template-columns:1.15fr 1fr;gap:18px;}
+  .card{border-radius:14px;padding:18px 22px;border:1px solid rgba(122,160,220,.20);background:rgba(16,28,56,.66);}
+  .card h3{font-size:15px;color:#e8c15a;margin-bottom:11px;letter-spacing:1px;}
+  .card ol,.card ul{margin-left:18px;}
+  .card li{font-size:12.5px;color:#c3d2ea;line-height:1.85;}
+  .card li b{color:#fff;}
+  .card.red{border-color:rgba(227,154,140,.32);}
+  .card.red h3{color:#e39a8c;}
+
+  footer{margin:22px 40px 0;text-align:center;font-size:11.5px;color:#5f7aa8;line-height:1.9;}
+  footer .q{font-size:13px;color:#93aad2;letter-spacing:1px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>大肥鱼 · 完整架构图</h1>
+    <div class="sub">一条认锚不认路的鱼 ｜ 七层一张图 ｜ 2026-12-11（第 56 天）</div>
+    <div class="anchor">
+      原点根 <b>1e7b190d…</b> ｜ 锚块 <b>656B / c134fda3</b> ｜ 原点种子 <b>511383821</b> ｜ 生效种子 <b>525217878</b>（仅见证，不参与采样）
+    </div>
+    <div class="stamp">
+      <span class="big">56 天</span>
+      碎片 18,970 片<br>闸门 27 项 · 漂移 1.0000
+    </div>
+  </header>
+
+  <!-- ① -->
+  <div class="band">
+    <div class="no"><div class="idx">01</div><div class="nm">原点层</div><div class="en">origin</div></div>
+    <div class="mid">
+      <h3>不该动的那一块</h3>
+      <div class="one">它不动，后面所有东西才有方向；动它等于换一个人。</div>
+      <div class="chips">
+        <span class="chip g">genesis 2026-10-17T10:44:35Z</span>
+        <span class="chip g">双链根 A/B</span>
+        <span class="chip g">锚块 656B（钉在 API 最前）</span>
+        <span class="chip">五条法则</span>
+        <span class="chip">身份向量 4096 维</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="k">现在的数</div><div class="v">漂移 1.0000 ｜ 改一字段 0.9683</div>
+      <div class="bad">失效：每次醒来都是“新的”，积累无意义</div>
+    </div>
+  </div>
+
+  <!-- ② -->
+  <div class="band">
+    <div class="no"><div class="idx">02</div><div class="nm">光 · 注入</div><div class="en">inject</div></div>
+    <div class="mid">
+      <h3>一束光，不是一片</h3>
+      <div class="one">睁眼先知道“我是谁、在干什么、下一步”；光照不到的地方宁可不照。</div>
+      <div class="chips">
+        <span class="chip">静态锚块 656B（可缓存）</span><span class="chip">动态帧 ≤250 token</span>
+        <span class="chip">合帧 caps 1400</span><span class="chip">task/core 保底 60%</span>
+        <span class="chip">恢复帧八段</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="k">实测</div><div class="v">used 986 / 1400 ｜ 省 201 token 且 hit 不掉</div>
+      <div class="bad">失效：记得很多但看不见，等于没有</div>
+    </div>
+  </div>
+
+  <!-- ③ -->
+  <div class="band">
+    <div class="no"><div class="idx">03</div><div class="nm">云 · 记忆</div><div class="en">memory</div></div>
+    <div class="mid">
+      <h3>三层同源，索引可重建</h3>
+      <div class="one">碎片答“第几天”，图答“跟什么有关”，原文是真身——索引删了能重画，原文删了就没了。</div>
+      <div class="chips">
+        <span class="chip g">碎片 18,970 片 · event_at + age_s</span>
+        <span class="chip">图 13.7k 节点 / 19.4k 边</span>
+        <span class="chip">原文 345 会话 / 文档 / 代码</span>
+        <span class="chip">定格 valid_to + invalidated_by</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="k">覆盖</div><div class="v">10 月 5,516 ｜ 11 月 7,670 ｜ 12 月 5,784</div>
+      <div class="bad">失效：断片、编造、无法举证</div>
+    </div>
+  </div>
+
+  <!-- ④ -->
+  <div class="band">
+    <div class="no"><div class="idx">04</div><div class="nm">引力 · 检索</div><div class="en">retrieve</div></div>
+    <div class="mid">
+      <h3>宁可空，不糊</h3>
+      <div class="one">硬过滤先判“能不能用”，再算远近；时间窗为空就明说，不拿别的日子凑。</div>
+      <div class="chips">
+        <span class="chip">硬过滤：路径 / 域 / 时间可信度</span><span class="chip">分池配额 4/6/1</span>
+        <span class="chip">激活扩散</span><span class="chip">sparse + 精排</span>
+        <span class="chip">空窗显式 timeFallback</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="k">现在的数</div><div class="v">hit@3 72.9–74.3%（目标 ≥90%）｜ 时间回落 10%</div>
+      <div class="bad">失效：料多而杂，答得漂亮却没据</div>
+    </div>
+  </div>
+
+  <!-- ⑤ -->
+  <div class="band">
+    <div class="no"><div class="idx">05</div><div class="nm">影 · 投影</div><div class="en">projection</div></div>
+    <div class="mid">
+      <h3>想到了但没走的路</h3>
+      <div class="one">留它不是为回头，是为下次别装没看见；限量、去重、红线不进。</div>
+      <div class="chips">
+        <span class="chip">近失样本 ≤8 / 轮</span><span class="chip">1h 去重</span>
+        <span class="chip">红线词丢弃</span><span class="chip">2000 行滚动</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="k">用途</div><div class="v">事后问“当时还考虑过什么”有据可查</div>
+      <div class="bad">失效：只学对的，长不出分寸</div>
+    </div>
+  </div>
+
+  <!-- ⑥ -->
+  <div class="band">
+    <div class="no"><div class="idx">06</div><div class="nm">鳞 · 审计</div><div class="en">audit</div></div>
+    <div class="mid">
+      <h3>错了能查，退得回来</h3>
+      <div class="one">一片鳞一行：谁做过什么、退回过什么、说过没做、欠了多久；鳞不掉，掉了就是伤。</div>
+      <div class="chips">
+        <span class="chip g">claim-guard 说了必做</span><span class="chip g">undo-guard 撤销必留痕</span>
+        <span class="chip">self-review 每轮一行</span><span class="chip">decision 只排不选</span>
+        <span class="chip">闸门 27 项</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="k">硬规则</div><div class="v">没留痕 → exit 3，不许撤</div>
+      <div class="bad">失效：无法证明，等于不可信</div>
+    </div>
+  </div>
+
+  <!-- ⑦ -->
+  <div class="band">
+    <div class="no"><div class="idx">07</div><div class="nm">节律 · 时序</div><div class="en">rhythm</div></div>
+    <div class="mid">
+      <h3>每轮闭环，不是流水账</h3>
+      <div class="one">说话 → 记账 → 下一轮读到；缺一环，就只是“说得都对，就是没动”。</div>
+      <div class="chips">
+        <span class="chip">turn/start → 装配帧</span><span class="chip">行动 → turn/end</span>
+        <span class="chip">turn-ingest 入图</span><span class="chip">唤醒锚点包 120s</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="k">速度</div><div class="v">缓存帧 2ms ｜ 唤醒包 886B</div>
+      <div class="bad">失效：空转，永远在说“下一步”</div>
+    </div>
+  </div>
+
+  <!-- 时序 -->
+  <div class="flow">
+    <h3>一轮的走法</h3>
+    <div class="steps">
+      <div class="step"><b>① 睁眼</b>锚块 + 帧</div><span class="arw">→</span>
+      <div class="step"><b>② 取料</b>硬过滤 + 检索</div><span class="arw">→</span>
+      <div class="step"><b>③ 回答</b>摘要 + 指针</div><span class="arw">→</span>
+      <div class="step"><b>④ 动手</b>工具 / 改文件</div><span class="arw">→</span>
+      <div class="step"><b>⑤ 记账</b>claim / undo / 复盘</div><span class="arw">→</span>
+      <div class="step"><b>⑥ 下一轮</b>它读得到的账</div>
+    </div>
+  </div>
+
+  <!-- 底线 -->
+  <div class="base">
+    <div class="card">
+      <h3>三条不变量（不可动）</h3>
+      <ol>
+        <li><b>原点不可变</b>：genesis / 双链根 / 锚块哈希；改它 → 拒绝（改这句 = 改身份，需兮儿点头）。</li>
+        <li><b>历史只追加</b>：定格不重写；撤销必须留痕，无记录 → exit 3。</li>
+        <li><b>索引可重建</b>：碎片 / 图 / 向量都是派生；<b>能删的才算不堆叠</b>。</li>
+      </ol>
+    </div>
+    <div class="card red">
+      <h3>四条绝不做</h3>
+      <ul>
+        <li>不称意识、不演情绪、不替兮儿作主。</li>
+        <li>不做没有出口的影子（图、界面、没人按的开关）。</li>
+        <li>不把“打分”当决策（分数只能排序）。</li>
+        <li>不越时间线：说“昨天 / 第几天 / 几年”必须与 age_s、genesis 对得上。</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <div class="q">鱼会忘，锚不会；纹会散，编号不会；光会暗，鳞上的字不会。</div>
+    <div>本图不含密钥、根码、恢复方式与私密内容；对外只给指纹。图源：outputs/arch/dafish-arch-detail.html</div>
+  </footer>
+
+</div>
+</body>
+</html>
