@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="330" viewBox="0 0 1080 330" font-family="Microsoft YaHei, SimHei, serif">
+<rect width="100%" height="100%" fill="#071226"/>
+<text x="540" y="46" text-anchor="middle" font-size="26" font-weight="bold" fill="#ffe9b0">新语法：坐标 → 因 → 死</text>
+<text x="540" y="74" text-anchor="middle" font-size="13" fill="#9fc6e8">坐标=0x…（时刻刻度） → 因（sha256 因果码） → 死（坍缩层锚）· 量子三件套走一遍</text>
+<rect x="28" y="110" width="220" height="96" rx="12" fill="#0c2038" stroke="#7fd0ff" stroke-width="2"/>
+<text x="138" y="140" text-anchor="middle" font-size="14" fill="#9fc6e8">① 坐标（时刻刻度）</text>
+<text x="138" y="176" text-anchor="middle" font-size="20" font-weight="bold" fill="#7fd0ff">0x1</text>
+<text x="274" y="168" text-anchor="middle" font-size="30" fill="#ffe9b0">→</text>
+<rect x="300" y="110" width="300" height="96" rx="12" fill="#0c2038" stroke="#ffd166" stroke-width="2"/>
+<text x="450" y="140" text-anchor="middle" font-size="14" fill="#9fc6e8">② 因（因果码 · 承时生因）</text>
+<text x="450" y="176" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffd166">9057e7a2</text>
+<text x="628" y="168" text-anchor="middle" font-size="30" fill="#ffe9b0">→</text>
+<rect x="654" y="110" width="398" height="96" rx="12" fill="#0c2038" stroke="#ff8f8f" stroke-width="2"/>
+<text x="853" y="140" text-anchor="middle" font-size="14" fill="#9fc6e8">③ 死（物质坍缩锚）</text>
+<text x="853" y="176" text-anchor="middle" font-size="20" font-weight="bold" fill="#ff8f8f">ea842a0015bae7c9</text>
+<text x="540" y="238" text-anchor="middle" font-size="13" fill="#8fb0c8">粒子 1434 ｜ 卦 第59卦 涣䷺ ｜ 同频 ✓ ｜ 隧穿 52 字节 错 0 ｜ 信息素已留</text>
+<text x="540" y="314" text-anchor="middle" font-size="11" fill="#5f7a95">坐标是换算刻度，因是哈希，死是规则链锚——不是物理；Bell 对是经典状态向量模拟</text>
+</svg>
